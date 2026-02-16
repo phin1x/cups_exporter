@@ -19,7 +19,8 @@ func (e *Exporter) printerMetrics(ch chan<- prometheus.Metric) error {
 	}
 
 	for _, attr := range printers {
-		states[attr["printer-state"][0].Value.(int8)]++
+		var index int = attr["printer-state"][0].Value.(int)
+		states[int8(index)]++
 	}
 
 	ch <- prometheus.MustNewConstMetric(e.printersTotal, prometheus.GaugeValue, float64(len(printers)))
